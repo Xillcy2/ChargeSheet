@@ -1,0 +1,10 @@
+{
+  "id": "ChargeSheet",
+  "apiVersion": 7,
+  "version": "0.1.2",
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "ChargeSheet.dll"
+  ],
+  "entry": "ChargeSheet.ChargeSheetMod"
+}

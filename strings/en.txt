@@ -1,0 +1,299 @@
+# Charge Sheet: English words. A translation is a copy of this file named after the game's language (de.txt, pt_BR.txt...): keys it
+# leaves out stay English. A line is "key = text"; {name} is filled in when shown; \n is a new line. Names of factions, towns, races,
+# items and people come from the game, in the game's language.
+
+# --- the item
+item.name = Charge Sheet
+item.description = A record of this person's trouble with the law and with others. Right-click it in the inventory to read it.
+
+# --- the paper and the window
+sheet.title = CHARGE SHEET: {name}
+sheet.window.entries = Entries kept: {count}, newest first.
+sheet.when = Day {day}, {hour}:{minute}
+sheet.hover.entry = {when}: {line}
+sheet.where = {when}, {place}
+sheet.empty = Nothing on record yet.
+sheet.right.click = Right-click to read the whole sheet.
+sheet.void = VOID: superseded by a newer copy. This copy is no longer kept up to date.
+sheet.void.short = VOID: superseded
+sheet.void.line2 = A newer copy is kept up to date.
+sheet.gone.short = No longer kept
+sheet.gone.line2 = This person is no longer in your faction, or is gone.
+item.name.void = Charge Sheet (VOID)
+bounty.short.none = No bounty.
+bounty.short.one = Wanted by {faction}: {amount} cats
+bounty.short.more = Wanted by {faction}: {amount} cats, and {n} more
+status.short.unknown = Unknown
+status.short.free = Free
+status.short.dead = Dead
+status.short.carried = Carried off
+status.short.caged = Caged
+status.short.captive = Captive
+status.short.enslaved = Enslaved
+status.short.escaping = Escaping
+status.short.exslave = Freed slave
+sheet.gone = No longer kept: this person is no longer in your faction, or is gone.
+sheet.notice = {name}'s charge sheet: {line}
+# When more than two people get the same kind of notice in one game minute (a raid on the whole squad), the rest share one line.
+sheet.notice.more = Also new on the charge sheets of {names}.
+sheet.notice.other = {names} and one other
+sheet.notice.others = {names} and {n} others
+window.close = CLOSE
+
+# --- the header
+status.label = Status: {status}
+status.free = Free
+status.dead = Dead
+status.unknown = Not seen
+status.carried = Carried by {name} ({faction})
+status.carried.nofaction = Carried by {name}
+status.caged = In a {faction} cage in {town}: {hours} more hours of the sentence, bail {bail} cats
+status.caged.life = In a {faction} cage in {town}: a life sentence, bail {bail} cats
+status.captive = Held captive by {faction}
+status.enslaved = Enslaved by {faction}
+status.enslaved.nobody = Enslaved
+status.escaping = Escaping slave of {faction}
+status.exslave = Former slave
+bounties.none = Bounties: none
+bounties.label = Bounties:
+bounty.line =   {faction}: {amount} cats for {crimes}, {left}
+bounty.unknown.crimes = unknown crimes
+bounty.left = {hours} game hours left
+bounty.never.short = never expires
+
+# --- general words
+word.nobody = nobody
+word.someone = someone
+word.somewhere = an unknown town
+word.unknown = Something happened
+
+started = Sheet started.
+
+# --- crimes and bounties
+crime.committed = Committed {crime} against {faction}
+crime.committed.victim = Committed {crime} against {faction} ({victim})
+crime.committed.building = Committed {crime} against {faction} ({place})
+crime.committed.nobody = Committed {crime}
+crime.goods = Took {count} {item}.
+crime.witnessed = Seen by {name} ({faction}).
+crime.witnessed.nofaction = Seen by {name}.
+crime.unseen = Nobody saw it; no bounty.
+crime.booked = It became a bounty with {faction}.
+
+bounty.booked = Wanted by {faction}: +{amount} cats (now {total})
+bounty.for = For {crime}.
+bounty.under = {faction} books bounties for {victim}.
+bounty.by.dialogue = Set by {name} in conversation.
+bounty.by.mod = Set without a witness (by the game's events or a mod).
+bounty.by.witness = Reported by {name}.
+bounty.lasts = Lasts {hours} game hours (until {until}).
+bounty.never = Never expires (10,000 cats or more).
+bounty.at.start = Already wanted by {faction}: {total} cats
+bounty.at.start.note = This was already on record when this sheet started.
+bounty.ended = Bounty with {faction} ended: {why}
+bounty.ended.town = Bounty with {faction} ended: {why} ({town})
+bounty.ended.was = It was {total} cats.
+bounty.why.other = cleared
+bounty.why.pardoned = pardoned
+bounty.why.dialogue = cleared in conversation
+bounty.why.fine = fine paid
+bounty.why.bail = bail paid
+bounty.why.served = sentence served
+bounty.why.released = let out of the cage
+bounty.why.debug = cleared by a debug command
+bounty.why.expired = it expired
+bounty.why.replaced = replaced
+bounty.why.dropped = dropped
+bounty.claimed = Claimed the bounty on {name}: {amount} cats from {faction}
+
+goods.taken = Took {count} {item} ({faction})
+goods.taken.from = Took {count} {item} from {place}
+goods.caught = Someone saw it.
+goods.unnoticed = Nobody noticed at the time.
+goods.owner = It belonged to {name}.
+
+# --- attacks
+attack.by = Attacked by {name} ({faction})
+attack.by.nofaction = Attacked by {name}
+attack.also = Also: {names}.
+attack.fromblow = No warning was seen: this was found from the first blow.
+attack.reason.1 = An arrest for a bounty of {amount} cats with {faction} ({crime}).
+attack.reason.1.nocrime = An arrest for a bounty of {amount} cats with {faction}.
+attack.reason.1.nobounty = An arrest by {faction}.
+attack.reason.2 = Bounty hunters came for the {amount} cats bounty with {faction}.
+attack.reason.2.nobounty = Bounty hunters.
+attack.reason.3 = Guards: caught committing {crime} just now.
+attack.reason.3.nocrime = Guards: caught committing a crime just now.
+attack.reason.4 = Their disguise as {faction} was seen through.
+attack.reason.5 = An escaped slave of {faction}.
+attack.reason.6.noline = After a conversation.
+attack.reason.7 = Raid on {town} by {faction}.
+attack.reason.7.notown = {faction} is raiding.
+attack.reason.8 = Hired by {name} to attack.
+attack.reason.8.nobody = Hired to attack (a contract).
+attack.reason.9 = Your squad hit one of theirs first: {striker} hit {struck}, {ago}.
+attack.reason.10 = Defending their own.
+attack.reason.11 = Bandits: they attack strangers outside towns.
+attack.reason.12 = {faction} is hostile to you (relation {value}).
+attack.reason.12.war = {faction} is at war with you.
+attack.reason.12.drop = The last drop on record: {deed} by {name} ({when}).
+attack.reason.13 = Wild {animal}.
+attack.reason.13.territory = Wild {animal}: territorial.
+attack.reason.13.hunting = Wild {animal}: hunting.
+attack.reason.14 = Unknown reason.
+attack.reason.14.note = The game's note: {note}.
+attack.reason.15 = An escaped prisoner of {faction}.
+attack.reason.16 = {faction}'s army on the march ({campaign}).
+ago.minute = 1 game minute earlier
+ago.minutes = {n} game minutes earlier
+ago.hour = 1 game hour earlier
+ago.hours = {n} game hours earlier
+
+reason.short.1 = an arrest
+reason.short.2 = bounty hunters
+reason.short.3 = caught in a crime
+reason.short.4 = a disguise seen through
+reason.short.5 = an escaped slave
+reason.short.6 = a conversation
+reason.short.7 = a raid
+reason.short.8 = hired to attack
+reason.short.9 = your squad struck first
+reason.short.10 = defending their own
+reason.short.11 = bandits
+reason.short.12 = a hostile faction
+reason.short.13 = a wild animal
+reason.short.14 = unknown
+reason.short.15 = an escaped prisoner
+reason.short.16 = an army on the march
+
+# --- the line said before an attack, and why it was said to this squad
+line.opened = {speaker} stopped them first: "{quote}"
+line.reply = {name} answered: "{answer}"
+line.said = {speaker} said to {listener}: "{quote}"
+line.said.noquote = After {speaker} spoke to {listener}.
+line.race = This line is said only to {races}: {name} is a {race}.
+line.race.norace = This line is said only to {races}: {name} is one.
+line.race.group = This line is said only to {races}, and to their kin: {name} is a {race} ({group}).
+line.race.nomatch = This line is said only to {races}.
+line.race.list.more = , and {n} more
+line.nocoexist = Their factions cannot live side by side: {speaker} and {faction}.
+line.speaker.faction = This line is said only by {factions}.
+line.cond.female = This line is said only to women: {name} is a woman.
+line.cond.male = This line is said only to men: {name} is a man.
+line.cond.slave = This line is said only to slaves: {name} is one.
+line.cond.notslave = This line is said only to people who are not slaves.
+line.cond.slaveofmine = This line is said only to their own slaves: {name} is one.
+line.cond.escapedslave = This line is said only to escaped slaves: {name} is one.
+line.cond.shackles = This line is said only to people in shackles: {name} wears them.
+line.cond.samerace = This line is said only to their own kind ({race}).
+line.cond.otherrace = This line is said only to those not of their kind ({race}): {name} is not.
+line.cond.otherrace.norace = This line is said only to those not of their kind: {name} is not.
+line.cond.samerace.norace = This line is said only to their own kind.
+line.cond.starving = This line is said only to the starving: {name} is starving.
+line.cond.robot = This line is said only to people with robot limbs: {name} has them.
+line.cond.notrobot = This line is said only to people without robot limbs.
+line.cond.enemy = This line is said only to enemies of their faction.
+line.cond.relation.below = This line is said only when their relation with you is below {value}.
+line.cond.relation.above = This line is said only when their relation with you is {value} or more.
+line.cond.carrying = This line is said only to someone carrying a person: {name} is.
+line.cond.bounty = This line is said only to people with a bounty with them: {name} has one.
+line.cond.illegal = This line is said only to someone carrying illegal goods.
+line.cond.imprisoned = This line is said only to prisoners: {name} is one.
+
+# --- carried, caged, freed
+carried = Carried off by {name} ({faction})
+carried.nofaction = Carried off by {name}
+carried.reason = They attacked because of: {reason}.
+caged = Put in a {faction} cage
+caged.town = Put in a {faction} cage in {town}
+caged.nofaction = Put in a cage
+caged.town.nofaction = Put in a cage in {town}
+caged.captive = Taken captive by {faction}
+caged.captive.nofaction = Taken captive
+caged.captive.note = They keep no jail: there is no bail.
+caged.by = Brought by {name}.
+caged.bounty = Bounty there: {amount} cats ({crime}).
+caged.nobounty = No bounty with them.
+caged.sentence = Sentence: {hours} game hours.
+caged.life = Sentence: for life.
+caged.bail = Bail: {bail} cats.
+released.other = Out of the {faction} cage
+released.released = Let out of the {faction} cage
+released.bought = Bought free from the {faction} cage
+released.lifted = Taken out of the {faction} cage by {name}
+released.gotout = Got out of the {faction} cage
+released.bailed = Bail paid: let out of the {faction} cage
+released.laidin = Out of the {faction} cage
+released.other.nofaction = Out of the cage
+released.released.nofaction = Let out of the cage
+released.bought.nofaction = Bought free from the cage
+released.lifted.nofaction = Taken out of the cage by {name}
+released.gotout.nofaction = Got out of the cage
+released.bailed.nofaction = Bail paid: let out of the cage
+released.laidin.nofaction = Out of the cage
+escaped = Escaped from the {faction} cage
+escaped.nofaction = Escaped from a cage
+escaped.slave = Ran away from slavery ({faction})
+escaped.by = With {name}.
+enslaved = Enslaved by {faction}
+enslaved.sold = Sold by {from} to {faction}
+freed = No longer a slave
+executed = Executed by {name} ({faction}) while caged
+executed.nofaction = Executed by {name} while caged
+
+# --- death
+died.melee = Killed by {name} of {faction} in melee
+died.melee.nofaction = Killed by {name} in melee
+died.bolt = Shot dead by {name} of {faction}
+died.bolt.nofaction = Shot dead by {name}
+died.execution = Executed by {name} of {faction}
+died.execution.nofaction = Executed by {name}
+died.eaten = Eaten by {name} while down
+died.eaten.nofaction = Eaten by {name} while down
+died.butchered = Butchered by {name} of {faction}
+died.butchered.nofaction = Butchered by {name}
+died.rack = Died on a rack
+died.offscreen = Died in a fight off screen against {faction}
+died.offscreen.nofaction = Died in a fight off screen
+died.cause.bleeding = Bled out
+died.cause.starved = Starved
+died.cause.wound = Died of wounds
+died.cause.eaten = Eaten
+died.cause.butchered = Butchered
+died.killer = Killed by {name} of {faction}
+died.killer.nofaction = Killed by {name}
+died.other = Died
+
+# --- factions
+relation.drop = {faction} likes you less: {before} -> {after}
+relation.hostile = {faction} is now hostile to you (relation {value})
+relation.war = War with {faction}
+relation.peace = Peace with {faction}
+relation.because = Because of {deed}.
+relation.because.victim = Because of {deed} ({victim}).
+relation.grouped = {count} times within the hour.
+deed.hit = a blow
+deed.knockout = a knockout
+deed.killblow = a killing blow
+deed.killed = a killing
+deed.firstaid = first aid
+deed.caged = putting someone in a cage
+deed.other = something done
+deed.type.crime = a crime
+deed.type.trade = trade
+deed.type.dialogue = something said in conversation
+deed.type.war = a declaration of war
+deed.type.peace = the end of a war
+deed.type.debug = a debug command
+
+# --- raids
+raid.ended = The raid by {faction} ended: {outcome}
+raid.ended.town = The raid by {faction} on {town} ended: {outcome}
+raid.outcome.defeated = they were beaten
+raid.outcome.retreated = they retreated
+raid.outcome.wonopen = they won (the gates were open)
+raid.outcome.timedout = their assault ran out of time
+raid.outcome.home = they went home
+raid.outcome.noassault = they never attacked
+raid.outcome.won = they won
+raid.outcome.other = it ended

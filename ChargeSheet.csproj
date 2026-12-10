@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Charge Sheet: a Meitou code mod for Kenshi. One DLL for the newest Meitou.
+
+    Build against the NEWEST Meitou only: nobody plays an older version, so the mod keeps no backward compatibility. The default game below
+    is the newest version when the kit made this project (new_mod.py writes it); when a newer Meitou comes out, build against that one and
+    raise gameVersion in meitou.json to match. Use a .NET 11 SDK (the game runs on .NET 11).
+
+      dotnet build -c Release                       against the default game folder below
+      dotnet build -c Release -p:GameDir=<folder>   against another game (a folder holding MeitouClient.dll); or set MEITOU_GAME_DIR
+
+    The build also fills dist\ChargeSheet\ with exactly what goes into Kenshi\mods\ChargeSheet\: the DLL, meitou.json, ChargeSheet.mod, README.txt
+    and strings\*.txt (the words; a translation is one more file there).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ChargeSheet</AssemblyName>
+    <RootNamespace>ChargeSheet</RootNamespace>
+    <Version>0.1.2</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GameDir Condition="'$(GameDir)' == '' and '$(MEITOU_GAME_DIR)' != ''">$(MEITOU_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.27.1-nightly.20261207</GameDir>
+    <!-- The check program's folder and every bin/obj/dist are not part of the mod: a check's bin holds COPIES of game DLLs, and MSBuild would
+         otherwise offer them as references ahead of GameDir (a build after a game update then compiles against the old game). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);ChargeSheetCheck/**;**/bin/**;**/obj/**;**/dist/**</DefaultItemExcludes>
+    <AssemblySearchPath_UseCandidateAssemblyFiles>false</AssemblySearchPath_UseCandidateAssemblyFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ChargeSheetCheck" />
+  </ItemGroup>
+
+  <!-- The game supplies these at run time (Private false): never ship them. -->
+  <ItemGroup>
+    <Reference Include="MeitouClient" HintPath="$(GameDir)\MeitouClient.dll" Private="false" />
+    <Reference Include="Meitou.Simulation" HintPath="$(GameDir)\Meitou.Simulation.dll" Private="false" />
+    <Reference Include="Meitou.Data" HintPath="$(GameDir)\Meitou.Data.dll" Private="false" />
+    <Reference Include="Meitou.Core" HintPath="$(GameDir)\Meitou.Core.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameDir)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameDir)\MeitouClient.dll')"
+           Text="No Meitou game at '$(GameDir)'. Build with -p:GameDir=&lt;folder holding MeitouClient.dll&gt; or set MEITOU_GAME_DIR." />
+    <Error Condition="Exists('$(GameDir)\Meitou.Modding.dll')"
+           Text="'$(GameDir)' is an old Meitou (0.17.1 or older). Build against the newest Meitou." />
+    <Message Importance="high" Text="$(MSBuildProjectName): building against $(GameDir)" />
+  </Target>
+
+  <!-- dist\ChargeSheet\ = the installed mod folder. -->
+  <Target Name="MeitouDist" AfterTargets="Build">
+    <PropertyGroup>
+      <MeitouDistDir>$(MSBuildProjectDirectory)\dist\$(AssemblyName)\</MeitouDistDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <MeitouDistFile Include="$(TargetPath);$(MSBuildProjectDirectory)\meitou.json" />
+      <MeitouDistFile Include="$(MSBuildProjectDirectory)\$(AssemblyName).mod" Condition="Exists('$(MSBuildProjectDirectory)\$(AssemblyName).mod')" />
+      <MeitouDistFile Include="$(MSBuildProjectDirectory)\README.txt" Condition="Exists('$(MSBuildProjectDirectory)\README.txt')" />
+    </ItemGroup>
+    <ItemGroup>
+      <MeitouDistStrings Include="$(MSBuildProjectDirectory)\strings\*.txt" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MeitouDistFile)" DestinationFolder="$(MeitouDistDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(MeitouDistStrings)" DestinationFolder="$(MeitouDistDir)strings" SkipUnchangedFiles="true" />
+    <Warning Condition="!Exists('$(MSBuildProjectDirectory)\$(AssemblyName).mod')"
+             Text="$(AssemblyName).mod is missing: Meitou lists a mod by its .mod file. Make it with new_mod.py (or any empty FCS .mod)." />
+    <Message Importance="high" Text="$(MSBuildProjectName): mod folder ready in $(MeitouDistDir)" />
+  </Target>
+</Project>
