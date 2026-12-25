@@ -35,6 +35,7 @@ internal static class SheetUi
 
     internal static void Register(ModContext c)
     {
+        ModWindowStyling.MeitouWindowTheme.Install(c, Screen);
         s_context = c;
         c.AddWindow(WindowId, MyGuiReader.ParseLayout(Layout()), Bind);
         c.AddFrame(_ => Frame());

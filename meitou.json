@@ -1,8 +1,8 @@
 {
   "id": "ChargeSheet",
-  "apiVersion": 7,
-  "version": "0.1.2",
-  "gameVersion": ">=0.27.1",
+  "apiVersion": 11,
+  "version": "0.1.4",
+  "gameVersion": ">=0.48.0",
   "assemblies": [
     "ChargeSheet.dll"
   ],

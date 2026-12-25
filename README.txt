@@ -1,3 +1,6 @@
+Charge Sheet 0.1.4
+Requires the newest Meitou. Built and tested on 0.48.0. The sheet draws its page and buttons again in the Meitou interface style.
+
 CHARGE SHEET - a code mod for Meitou (Kenshi)
 =============================================
 
@@ -94,7 +97,7 @@ GOOD TO KNOW
 
 REQUIREMENTS AND INSTALL
 ------------------------
-The newest Meitou (built and tested on 0.27.1-nightly.20261207). Put the ChargeSheet folder in Kenshi\mods and enable
+The newest Meitou (built and tested on 0.48.0). Put the ChargeSheet folder in Kenshi\mods and enable
 Charge Sheet in the Meitou launcher (code mods go last in the list). It was checked together with 21 other Meitou mods
 (Kenshi Ultimate Overhaul, Who Is Talking, Dialogue Unframed, Looter Limits and others) in Meitou's mod check, with no
 clash.
